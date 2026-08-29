@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 爬虫索引与站点统计 -->
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <!-- 页面标题 -->
+    <title>伦理资源站_悬疑剧集精选|高分韩剧在线观影</title>
+    <meta name="description" content="伦理资源站专注推荐高分悬疑韩剧与冷门佳作，提供完整剧情解析、角色深度剖析及观影指南。每晚更新精选影单，涵盖犯罪、惊悚、爱情多元题材，带您探索韩国影视独特魅力，立即开启您的午夜观影之旅。">
+    <meta name="keywords" content="伦理资源站,韩剧推荐,悬疑韩剧,高分韩剧,韩国影视解析,午夜剧集,韩剧影评">
+    <meta name="author" content="伦理资源站">
+    <style>
+        /* ========== 全局变量 ========== */
+        :root {
+            --primary: #6C5CE7;
+            --primary-light: #A29BFE;
+            --accent: #FF9F43;
+            --bg-start: #1E1E2E;
+            --bg-end: #2D2D44;
+            --card-bg: rgba(255, 255, 255, 0.07);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text: #EAEAEA;
+            --text-light: #B8B8CC;
+            --text-dim: #8E8EA6;
+            --radius-lg: 24px;
+            --radius-card: 70px;
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.4);
+            --font-size: 16px;
+            --line-height: 1.9;
+            --max-width: 1200px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            color: var(--text);
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* ========== 粒子背景 ========== */
+        .canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* ========== 导航栏 ========== */
+        .fixed-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(30, 30, 46, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 24px;
+            height: 62px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            height: 42px;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            margin-right: 12px;
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+            stroke: #fff;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            color: var(--accent);
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .nav-menu a {
+            color: var(--text-light);
+            font-size: 15px;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        .nav-menu a:hover {
+            color: var(--accent);
+        }
+        /* ========== 公共容器 ========== */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+        /* ========== Banner ========== */
+        .banner {
+            min-height: 600px;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .banner-bg::before,
+        .banner-bg::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+        }
+        .banner-bg::before {
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            top: -100px;
+            left: 10%;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+        .banner-bg::after {
+            width: 350px;
+            height: 350px;
+            background: var(--accent);
+            bottom: -80px;
+            right: 15%;
+            animation: float 10s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-30px) scale(1.05); }
+        }
+        .banner-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 40px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            min-width: 300px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .banner-tag .arrow {
+            margin-left: 6px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .banner-tag:hover .arrow {
+            transform: translateX(4px);
+        }
+        .banner h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .banner h1 .highlight {
+            color: var(--accent);
+        }
+        .banner-sub {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+            max-width: 480px;
+            line-height: 1.8;
+        }
+        .banner-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 13px;
+            color: #ddd;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.5);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.18);
+        }
+        /* ========== 右侧电脑窗口 ========== */
+        .banner-right {
+            flex: 1;
+            min-width: 320px;
+            max-width: 560px;
+        }
+        .computer-window {
+            background: rgba(28, 28, 42, 0.9);
+            border-radius: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .window-bar {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .window-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: inline-block;
+        }
+        .window-dot.red { background: #FF5F57; }
+        .window-dot.yellow { background: #FEBC2E; }
+        .window-dot.green { background: #28C840; }
+        .window-url {
+            flex: 1;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-dim);
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 3px 16px;
+            margin: 0 16px;
+        }
+        .window-body {
+            display: flex;
+            padding: 24px;
+            gap: 16px;
+        }
+        .win-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .win-left .app-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .win-left .app-name {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .win-center {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ring-chart {
+            width: 140px;
+            height: 140px;
+            position: relative;
+        }
+        .ring-chart svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .ring-chart .circle-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+        .ring-chart .circle-fg {
+            stroke: var(--accent);
+            stroke-linecap: round;
+            animation: ringPulse 3s ease-in-out infinite alternate;
+        }
+        @keyframes ringPulse {
+            0% { stroke-dashoffset: 0; opacity: 0.8; }
+            100% { stroke-dashoffset: -40; opacity: 1; }
+        }
+        .ring-chart .ring-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .win-right {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px;
+        }
+        .win-right .data-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            padding: 6px 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            color: var(--text-light);
+        }
+        .win-right .data-item span:first-child {
+            color: var(--text-dim);
+        }
+        /* ========== 模块通用 ========== */
+        .section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 2;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .section-header p {
+            color: var(--text-dim);
+            font-size: 15px;
+        }
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin: 20px auto 0;
+        }
+        /* ========== 核心优势 ========== */
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .adv-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-card);
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(12px);
+        }
+        .adv-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(108, 92, 231, 0.5);
+            box-shadow: var(--shadow-hover);
+        }
+        .adv-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+        .adv-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+        .adv-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        /* ========== 精选视频 ========== */
+        .section-video {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(108, 92, 231, 0.4);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .thumb-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #fff;
+        }
+        .play-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s;
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.15);
+            background: rgba(255, 255, 255, 0.4);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-size: 12px;
+            color: #fff;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text);
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 20px;
+            padding: 2px 12px;
+            font-size: 12px;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            border-radius: 20px;
+            padding: 2px 12px;
+            font-size: 12px;
+        }
+        /* ========== 相关资讯 ========== */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(108, 92, 231, 0.4);
+            box-shadow: var(--shadow-hover);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary-light);
+            margin-bottom: 10px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 48px;
+        }
+        .news-abstract {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .news-link {
+            margin-top: auto;
+            color: var(--text-dim);
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .news-link:hover {
+            color: var(--accent);
+        }
+        /* ========== FAQ ========== */
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            border-color: rgba(108, 92, 231, 0.4);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question i {
+            font-size: 18px;
+            color: var(--primary);
+            width: 24px;
+            text-align: center;
+        }
+        .faq-question h3 {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+        .faq-toggle {
+            color: var(--text-dim);
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            display: none;
+            padding: 0 24px 20px 62px;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .faq-answer ul {
+            padding-left: 20px;
+        }
+        .faq-answer li {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* ========== 评论模块 ========== */
+        .comment-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .comment-layout {
+            display: flex;
+            gap: 32px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        .comment-form-wrap {
+            flex: 0 0 320px;
+        }
+        .comment-form-inner {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+        }
+        .comment-input {
+            width: 100%;
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            padding: 10px 18px;
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .comment-input:focus {
+            border-color: var(--primary);
+        }
+        .comment-textarea {
+            width: 100%;
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            color: var(--text);
+            font-size: 14px;
+            height: 120px;
+            resize: vertical;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .comment-textarea:focus {
+            border-color: var(--primary);
+        }
+        .comment-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .comment-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        .comment-list-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+        .comment-scroll {
+            max-height: 580px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .comment-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .comment-scroll::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        .comment-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            transition: background 0.3s;
+        }
+        .comment-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .comment-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .comment-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+        .comment-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1px 10px;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+        .comment-body {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        .comment-actions {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+        .comment-actions span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .comment-actions span:hover {
+            color: var(--accent);
+        }
+        .comment-more {
+            text-align: center;
+            padding: 16px 0 4px;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+        /* ========== 页脚 ========== */
+        .site-footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px 0 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 2;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        .footer-links a {
+            color: var(--text-dim);
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        .footer-copyright {
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-bottom: 6px;
+        }
+        .footer-disclaimer {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ========== 响应式 ========== */
+        @media (max-width: 992px) {
+            .banner-inner {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .banner {
+                height: auto;
+                padding: 80px 0 60px;
+                min-height: auto;
+            }
+            .banner-left,
+            .banner-right {
+                max-width: 100%;
+                min-width: 100%;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-layout {
+                flex-direction: column;
+            }
+            .comment-form-wrap {
+                flex: 1;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .banner h1 {
+                font-size: 34px;
+            }
+            .section {
+                padding: 50px 0;
+            }
+            .section-header h2 {
+                font-size: 28px;
+            }
+            .comment-layout {
+                padding: 20px;
+            }
+            .win-body {
+                flex-wrap: wrap;
+            }
+            .faq-answer {
+                padding-left: 24px;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .banner h1 {
+                font-size: 28px;
+            }
+            .banner-sub {
+                font-size: 14px;
+            }
+        }
+        /* 加载动画 */
+        body.loaded .banner,
+        body.loaded .section {
+            animation: pageFade 0.6s ease-out;
+        }
+        @keyframes pageFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 通用滚动条隐藏 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+    <canvas class="canvas-bg" id="particleCanvas"></canvas>
+    <!-- ==================== 固定导航栏 ==================== -->
+    <nav class="fixed-nav">
+        <div class="nav-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="logo-text">午夜剧场<span>韩国</span></div>
+            </div>
+            <div class="nav-menu">
+                <a href="#hero">首页</a>
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">留言反馈</a>
+            </div>
+        </div>
+    </nav>
+    <!-- ==================== Banner 首屏 ==================== -->
+    <section class="banner" id="hero">
+        <div class="banner-bg"></div>
+        <div class="container banner-inner">
+            <div class="banner-left">
+                <div class="banner-tag">🔥 午夜剧场 · 韩剧精选 <span class="arrow">→</span></div>
+                <h1>伦理资源站<br><span class="highlight">高分悬疑韩剧</span>发现之旅</h1>
+                <p class="banner-sub">专注挖掘韩国影视剧集中最扣人心弦的悬疑、犯罪与情感故事，提供深度剧情解析与专属观影指南。</p>
+                <div class="banner-tags">
+                    <span>悬疑推理</span>
+                    <span>剧情解析</span>
+                    <span>高分影单</span>
+                    <span>冷门佳作</span>
+                    <span>深夜追剧</span>
+                </div>
+                <div class="banner-btns">
+                    <a href="#section-video" class="btn-primary">🎬 开始观影</a>
+                    <a href="#section-advantage" class="btn-secondary">✚ 探索更多</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="computer-window">
+                    <div class="window-bar">
+                        <span class="window-dot red"></span>
+                        <span class="window-dot yellow"></span>
+                        <span class="window-dot green"></span>
+                        <span class="window-url">midnight-korea.app</span>
+                    </div>
+                    <div class="window-body">
+                        <div class="win-left">
+                            <div class="app-icon">🎬</div>
+                            <div class="app-name">午夜频道</div>
+                        </div>
+                        <div class="win-center">
+                            <div class="ring-chart">
+                                <svg viewBox="0 0 140 140">
+                                    <circle class="circle-bg" cx="70" cy="70" r="60" fill="none" stroke-width="10"/>
+                                    <circle class="circle-fg" cx="70" cy="70" r="60" fill="none" stroke-width="10" stroke="#FF9F43" stroke-dasharray="377" stroke-dashoffset="70" />
+                                </svg>
+                                <div class="ring-value">82%</div>
+                            </div>
+                        </div>
+                        <div class="win-right">
+                            <div class="data-item"><span>今日更新</span><span>7部</span></div>
+                            <div class="data-item"><span>本周热播</span><span>23部</span></div>
+                            <div class="data-item"><span>用户评分</span><span>9.2</span></div>
+                            <div class="data-item"><span>高清片源</span><span>4K</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 核心优势 ==================== -->
+    <section class="section" id="section-advantage">
+        <div class="container">
+            <div class="section-header">
+                <h2>为什么选择伦理资源站</h2>
+                <p>专业聚焦韩国影视，带给你更深层次的观看体验</p>
+            </div>
+        </div>
+        <div class="advantage-grid">
+            <div class="adv-card">
+                <div class="adv-icon">🎬</div>
+                <h3 class="adv-title">专业剧集筛选</h3>
+                <p class="adv-desc">精挑细选每一部高分韩剧，从大热爆款到冷门遗珠，确保每一部都值得你花时间观看。</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon">🔍</div>
+                <h3 class="adv-title">深度剧情解析</h3>
+                <p class="adv-desc">逐层拆解复杂剧情脉络，挖掘导演埋下的隐喻与伏笔，让你真正看懂每一部作品。</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon">📊</div>
+                <h3 class="adv-title">智能观影推荐</h3>
+                <p class="adv-desc">基于你的观影偏好与历史记录，通过数据分析为你精准推荐专属韩剧影单。</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon">🧠</div>
+                <h3 class="adv-title">角色心理分析</h3>
+                <p class="adv-desc">深入解读剧中人物的情感动机与心理变化，带你体会角色的内心世界与选择逻辑。</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon">🌙</div>
+                <h3 class="adv-title">午夜专属氛围</h3>
+                <p class="adv-desc">为深夜追剧的你打造沉浸式观影氛围，配合精美界面与贴心功能，熬夜追剧更带感。</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon">⚡</div>
+                <h3 class="adv-title">实时更新同步</h3>
+                <p class="adv-desc">时刻追踪韩国影视最新动态，第一时间呈现新剧上线、剧集更新等热门资讯。</p>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 精选视频 ==================== -->
+    <section class="section section-video" id="section-video">
+        <div class="container">
+            <div class="section-header">
+                <h2>精选<span style="color:var(--accent);">韩剧</span>视频推荐</h2>
+                <p>每一部都是经过严格筛选的高质量作品</p>
+            </div>
+        </div>
+        <div class="video-grid">
+            <!-- 视频卡片 1 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #1a0a2e 0%, #3d1a5c 50%, #6b2d8b 100%);">
+                    <div class="thumb-tag">🔍 悬疑</div>
+                    <div class="play-btn">▶</div>
+                    <div class="video-duration">16集</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">黑暗荣耀：复仇女王的棋局</h3>
+                    <p class="video-desc">文东恩用二十年布下完美棋局，从地狱归来的她将如何一步步摧毁曾经伤害过自己的一切？</p>
+                    <div class="video-meta">
+                        <span>👁 1280万</span>
+                        <span>👍 8.9万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">复仇</span>
+                        <span class="tag">宋慧乔</span>
+                        <span class="tag">Netflix</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 2 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #0a2e1a 0%, #1a4a2c 50%, #2d6b4a 100%);">
+                    <div class="thumb-tag">🏆 金棕榈</div>
+                    <div class="play-btn">▶</div>
+                    <div class="video-duration">132分钟</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">寄生虫：地下室的门</h3>
+                    <p class="video-desc">奉俊昊用黑色幽默撕开阶层裂缝，那扇隐藏的地下室门背后藏着多少不为人知的秘密？</p>
+                    <div class="video-meta">
+                        <span>👁 2560万</span>
+                        <span>👍 21万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">奥斯卡</span>
+                        <span class="tag">奉俊昊</span>
+                        <span class="tag">宋康昊</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 3 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #2e1a0a 0%, #4a2d1a 50%, #6b4a2d 100%);">
+                    <div class="thumb-tag">🌧 经典</div>
+                    <div class="play-btn">▶</div>
+                    <div class="video-duration">132分钟</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">杀人回忆：雨夜的真相</h3>
+                    <p class="video-desc">改编自华城连环杀人案，每一个雨夜都可能是凶手的作案时刻，而真相究竟在哪里？</p>
+                    <div class="video-meta">
+                        <span>👁 986万</span>
+                        <span>👍 15万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">犯罪</span>
+                        <span class="tag">奉俊昊</span>
+                        <span class="tag">宋康昊</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 4 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #1a1a2e 0%, #2d2d5c 50%, #4a4a8b 100%);">
+                    <div class="thumb-tag">🔺 成人</div>
+                    <div class="play-btn">▶</div>
+                    <div class="video-duration">9集</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">鱿鱼游戏：童年的血泪</h3>
+                    <p class="video-desc">童年游戏变成致命赌局，456名玩家为456亿韩元展开生死对决，人性在此刻彻底暴露。</p>
+                    <div class="video-meta">
+                        <span>👁 3420万</span>
+                        <span>👍 30万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">Netflix</span>
+                        <span class="tag">李政宰</span>
+                        <span class="tag">生存</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 5 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #1a2e1a 0%, #2d4a2d 50%, #4a6b4a 100%);">
+                    <div class="thumb-tag">📡 时空</div>
+                    <div class="play-btn">▶</div>
+                    <div class="video-duration">16集</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">信号：穿越时空的对讲机</h3>
+                    <p class="video-desc">一部陈旧的对讲机连接着现在与过去，两位警察跨越时空联手破解多年未破悬案。</p>
+                    <div class="video-meta">
+                        <span>👁 876万</span>
+                        <span>👍 12万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">悬疑</span>
+                        <span class="tag">李帝勋</span>
+                        <span class="tag">时空</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 6 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background: linear-gradient(135deg, #2e2e0a 0%, #4a4a1a 50%, #6b6b2d 100%);">
+                    <div class="thumb-tag">💛 怀旧</div>
+                    <div class="play-btn">▶</div>
+                    <div class="video-duration">20集</div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">请回答1988：双门洞的青春</h3>
+                    <p class="video-desc">那个没有手机却充满温情的年代，双门洞的友情与亲情治愈了多少无数失眠的夜晚。</p>
+                    <div class="video-meta">
+                        <span>👁 1890万</span>
+                        <span>👍 25万</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">治愈</span>
+                        <span class="tag">朴宝剑</span>
+                        <span class="tag">青春</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 相关资讯 ==================== -->
+    <section class="section" id="section-news">
+        <div class="container">
+            <div class="section-header">
+                <h2>相关资讯</h2>
+                <p>紧跟韩国影视动态，不错过每一部好剧</p>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="news-grid">
+            <!-- 资讯卡片 1 -->
+            <div class="news-card">
+                <div class="news-date">2026-03-08</div>
+                <h3 class="news-title">《黑暗荣耀》第三季筹备中 编剧透露安吉拉还会迎来新挑战</h3>
+                <p class="news-abstract">据韩媒报道，Netflix热门韩剧《黑暗荣耀》第三季已进入筹备阶段，编剧金恩淑透露角色的故事远未结束。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <!-- 资讯卡片 2 -->
+            <div class="news-card">
+                <div class="news-date">2026-03-05</div>
+                <h3 class="news-title">韩国悬疑剧十年发展：从《信号》到《黑暗荣耀》的进化之路</h3>
+                <p class="news-abstract">梳理韩国悬疑剧十年发展脉络，看创作者如何打破套路，打造出一个个令人上瘾的悬疑世界。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <!-- 资讯卡片 3 -->
+            <div class="news-card">
+                <div class="news-date">2026-02-28</div>
+                <h3 class="news-title">导演剪辑版《寄生虫》增加20分钟内容 弥补影院版删减遗憾</h3>
+                <p class="news-abstract">有消息称奉俊昊正在制作导演剪辑版《寄生虫》，新增内容将深入展示基泽一家的生活细节。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <!-- 资讯卡片 4 -->
+            <div class="news-card">
+                <div class="news-date">2026-02-20</div>
+                <h3 class="news-title">又一部高能韩剧上线！首播口碑炸裂，观众直呼根本停不下来</h3>
+                <p class="news-abstract">新剧《午夜追凶》首播便收获好评如潮，紧凑的叙事节奏和出色的演技让网友疯狂安利。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <!-- 资讯卡片 5 -->
+            <div class="news-card">
+                <div class="news-date">2026-02-12</div>
+                <h3 class="news-title">韩国影视剧中的“信号灯”意象：从绿灯到红灯的隐喻解析</h3>
+                <p class="news-abstract">在韩国影视作品中，红绿灯不仅仅是交通符号，更暗含着角色的命运转折与情感变化。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <!-- 资讯卡片 6 -->
+            <div class="news-card">
+                <div class="news-date">2026-02-05</div>
+                <h3 class="news-title">新生代韩国导演如何打破传统叙事框架？现象级作品启示录</h3>
+                <p class="news-abstract">一批新锐导演正以非线型叙事、多视角结构等手法重构韩剧叙事美学，创造全新观影体验。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 常见问题 FAQ ==================== -->
+    <section class="section section-faq" id="section-faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>热门韩剧常见问题解答</h2>
+                <p>关于作品细节、角色设定的深度科普</p>
+            </div>
+        </div>
+        <div class="faq-list">
+            <!-- FAQ 1 -->
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <h3>《杀人回忆》的凶手原型是谁？</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>电影原型是韩国著名的"华城连环杀人案"，1986年至1991年间在京畿道华城郡发生。</li>
+                        <li>凶手共杀害10名女性，作案手法极端残忍，曾让整个韩国社会陷入恐慌。</li>
+                        <li>2019年警方通过DNA比对确认凶手为服刑中的李春在，与电影中的开放式结局不同。</li>
+                        <li>《杀人回忆》最后小女孩看到的那个"普通男人"，正是对凶手形象最有力的隐喻。</li>
+                        <li>导演奉俊昊表示，影片的落点不是破案本身，而是那个时代所有人共同的伤痛。</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 2 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <h3>《寄生虫》中地下室夫妇暗示了什么？</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>地下室夫妇代表被社会彻底遗忘的底层人物，连阳光都无法触及的最边缘群体。</li>
+                        <li>他们依附于豪宅主人的秘密生活，隐喻了贫富差距之下"寄生"关系的多重性。</li>
+                        <li>丈夫深更半夜爬上楼梯偷吃食物，映射了阶层流动的困难与生存资源的匮乏。</li>
+                        <li>地下室被称为"防空洞"，暗示那个位置是资本社会中最底层、最脆弱的避难所。</li>
+                        <li>奉俊昊借此批判资本主义体系中，穷人对富人的隐性依赖和无法挣脱的困境。</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 3 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <h3>《黑暗荣耀》文东恩为何选择围棋作为复仇工具？</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>围棋讲究布局和策略，与文东恩精心策划数十年、步步为营的复仇计划高度契合。</li>
+                        <li>围棋需要静心思考，这正体现了文东恩冷静、理性、耐心的复仇者特质。</li>
+                        <li>围棋棋盘上黑白双方的对抗，也隐喻了施暴者与受害者之间的权力博弈。</li>
+                        <li>围棋术语"叫吃""劫争"贯穿剧情，暗含了复仇过程中多次的试探与交锋。</li>
+                        <li>编剧金恩淑透露，围棋的设定是为了让文东恩的"棋手"身份与目标对象形成智识上的碾压。</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 4 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <h3>《请回答1988》里正焕输给阿泽的原因是什么？</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>正焕的犹豫不决和反复退缩是他错失德善最核心的原因，与阿泽的直球表白形成对比。</li>
+                        <li>正焕为了朋友义气多次主动让出机会，这种"绅士行为"反而让他不断远离德善。</li>
+                        <li>阿泽性格单纯，一旦确定心意便毫不犹豫地付出行动，展现出了更高的情感主动性。</li>
+                        <li>红绿灯的意象暗示了时机的重要性，正焕的迟来一步恰好反映了命运的残酷。</li>
+                        <li>导演在访谈中表示，现实生活中正焕这种性格的人往往更容易错过真爱，这是成长的代价。</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 5 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <h3>《信号》李材韩的结局有何深意？</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>李材韩在2000年的牺牲虽然悲壮，却通过时空对讲机持续影响现在的时间线。</li>
+                        <li>他的执着坚守与正义信念跨越时空传递给了朴海英，成为串联全剧的精神内核。</li>
+                        <li>编剧用李材韩的"失踪"替代"死亡"，为第二季留下了充分的叙事空间和可能。</li>
+                        <li>李材韩代表了那些默默无闻、坚守初心的基层警察，是正义理想主义的化身。</li>
+                        <li>开放式的结局暗示与时间线被改变后的联动效应，也启发观众思考命运的可塑性。</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- FAQ 6 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <h3>《鱿鱼游戏》中001号老头为何参与游戏？</h3>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <ul>
+                        <li>老头吴一男是游戏的创始人之一，他参与游戏是为了找回生命的刺激感和存在感。</li>
+                        <li>身为亿万富翁却身患绝症，金钱对他已失去意义，只有在生死边缘才能感受到活着。</li>
+                        <li>他通过观察其他玩家的反应获得支配感与快感，体现了资本对生命的戏弄权。</li>
+                        <li>剧中"红蓝队"游戏的桥段，展现了他对人性善恶的"实验"兴趣。</li>
+                        <li>老头最后一句"你赢了，但我也赢了"，揭示了他完成了自我满足的结局。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 评论留言模块 ==================== -->
+    <section class="section" id="section-comment">
+        <div class="container">
+            <div class="section-header">
+                <h2>观众留言</h2>
+                <p>来和广大剧迷分享你的观影感受</p>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="comment-container">
+            <div class="comment-layout">
+                <!-- 左：留言表单 -->
+                <div class="comment-form-wrap">
+                    <div class="comment-form-inner">
+                        <input type="text" class="comment-input" placeholder="你的昵称">
+                        <textarea class="comment-textarea" placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                        <button class="comment-btn">↑ 发布留言</button>
+                    </div>
+                </div>
+                <!-- 右：评论列表 -->
+                <div class="comment-list-wrap">
+                    <div class="comment-scroll">
+                        <!-- 评论项（共50条） -->
+                        <!-- 1 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">夜</div>
+                                    <span class="comment-name">夜色下的猫</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 23:57</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">《黑暗荣耀》真的绝了，文东恩的每步棋都环环相扣，看完睡不着觉！</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 652</span>
+                                <span>💬 38</span>
+                            </div>
+                        </div>
+                        <!-- 2 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">追</div>
+                                    <span class="comment-name">追剧小达人</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 22:45</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">每次深夜打开这个网站追剧，都感觉自己的夜生活有了新的意义。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 324</span>
+                                <span>💬 21</span>
+                            </div>
+                        </div>
+                        <!-- 3 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">影</div>
+                                    <span class="comment-name">爱看电影的猫</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 21:32</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">有没有人觉得《信号》里的对讲机设定其实非常感人？跨越时空的搭档太好嗑了。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 891</span>
+                                <span>💬 46</span>
+                            </div>
+                        </div>
+                        <!-- 4 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">星</div>
+                                    <span class="comment-name">星河滚烫</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 20:18</span>
+                            </div>
+                            <div class="comment-tag">🔥 热门</div>
+                            <div class="comment-body">李政宰在鱿鱼游戏里的演技真的神了，从办公室打工人到绝境玩家的转变太自然。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 534</span>
+                                <span>💬 27</span>
+                            </div>
+                        </div>
+                        <!-- 5 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">剧</div>
+                                    <span class="comment-name">剧入骨髓</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 19:05</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">相关资讯里的这篇《寄生虫》剪辑版分析写得超详细，看完才发现自己之前漏了那么多细节！</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 267</span>
+                                <span>💬 14</span>
+                            </div>
+                        </div>
+                        <!-- 6 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">夜</div>
+                                    <span class="comment-name">夜半思雨</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 17:50</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">网站深夜模式很舒服，没有刺眼的白光，刷剧体验非常棒。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 412</span>
+                                <span>💬 19</span>
+                            </div>
+                        </div>
+                        <!-- 7 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">朴</div>
+                                    <span class="comment-name">朴先生</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 16:22</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">刚看完杀人回忆，那个开放式结局让我一晚上没睡好，越想越上头。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 789</span>
+                                <span>💬 32</span>
+                            </div>
+                        </div>
+                        <!-- 8 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">甜</div>
+                                    <span class="comment-name">甜辣酱</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 15:10</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">请回答1988的德善真的太可爱了！但正焕党表示心碎，为什么编剧要这样对我们！</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 1024</span>
+                                <span>💬 55</span>
+                            </div>
+                        </div>
+                        <!-- 9 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">白</div>
+                                    <span class="comment-name">白夜行</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 13:58</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">韩国影视确实有一套，能把商业和艺术平衡得这么好，服化道也讲究。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 367</span>
+                                <span>💬 17</span>
+                            </div>
+                        </div>
+                        <!-- 10 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">黑</div>
+                                    <span class="comment-name">黑椒牛柳</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 12:40</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">界面很精致，最关键的是推荐算法很懂我，每部都合胃口。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 258</span>
+                                <span>💬 9</span>
+                            </div>
+                        </div>
+                        <!-- 11 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">追</div>
+                                    <span class="comment-name">追剧小分队</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 11:15</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">有没有人觉得《信号》的结局还可以再展开一点？第二季求快点拍！</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 678</span>
+                                <span>💬 42</span>
+                            </div>
+                        </div>
+                        <!-- 12 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">喵</div>
+                                    <span class="comment-name">梨泰院小喵</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 10:08</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">刚发现这个网站没多久，已经把推荐的韩剧刷了五部，根本停不下来。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 445</span>
+                                <span>💬 13</span>
+                            </div>
+                        </div>
+                        <!-- 13 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">龙</div>
+                                    <span class="comment-name">龙卷风</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 08:55</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">《杀人回忆》看了三遍，每遍都有新感受。奉俊昊是真的细节控。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 521</span>
+                                <span>💬 28</span>
+                            </div>
+                        </div>
+                        <!-- 14 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">眠</div>
+                                    <span class="comment-name">失眠小熊</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 07:30</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">喜欢这个网站的粒子背景，不刺眼又有氛围感，加分！</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 190</span>
+                                <span>💬 6</span>
+                            </div>
+                        </div>
+                        <!-- 15 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">金</div>
+                                    <span class="comment-name">金秘书</span>
+                                </div>
+                                <span class="comment-time">2026-03-09 06:18</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">《寄生虫》里楼梯那一幕真的很绝，穷人和富人永远在不同的空间里。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 756</span>
+                                <span>💬 33</span>
+                            </div>
+                        </div>
+                        <!-- 16 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">宋</div>
+                                    <span class="comment-name">宋编的小迷妹</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 23:55</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">金恩淑编剧的台词功力真的强，每个角色都掷地有声，好句频频。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 388</span>
+                                <span>💬 18</span>
+                            </div>
+                        </div>
+                        <!-- 17 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">豆</div>
+                                    <span class="comment-name">豆乳盒子</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 22:42</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">看了一圈韩剧还是悬疑最好看，推荐网站里的《信号》排第一。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 612</span>
+                                <span>💬 25</span>
+                            </div>
+                        </div>
+                        <!-- 18 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">雾</div>
+                                    <span class="comment-name">雾都孤儿</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 21:30</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">页面加载快，画质高，字幕也好，这就是我心中的神仙追剧网站。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 287</span>
+                                <span>💬 10</span>
+                            </div>
+                        </div>
+                        <!-- 19 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">光</div>
+                                    <span class="comment-name">光电效应</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 20:05</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">为什么韩国悬疑剧总能保持这么高的水准？编剧的脑洞和创作环境都很重要吧。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 493</span>
+                                <span>💬 22</span>
+                            </div>
+                        </div>
+                        <!-- 20 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">路</div>
+                                    <span class="comment-name">路过人间的鬼</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 18:52</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">《黑暗荣耀》文东恩的棋局真的让人叹为观止，我还在回味每一集。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 702</span>
+                                <span>💬 31</span>
+                            </div>
+                        </div>
+                        <!-- 21 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">夏</div>
+                                    <span class="comment-name">夏天的风</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 17:20</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">因为这里的资讯发现了很多没听过的冷门佳片，拓宽视野了！</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 234</span>
+                                <span>💬 8</span>
+                            </div>
+                        </div>
+                        <!-- 22 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">打</div>
+                                    <span class="comment-name">打工人阿强</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 16:08</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">工作一天回来看一部《请回答1988》真的很治愈，有种被世界温柔以待的感觉。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 839</span>
+                                <span>💬 44</span>
+                            </div>
+                        </div>
+                        <!-- 23 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">猴</div>
+                                    <span class="comment-name">猴面包树</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 14:45</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">奉俊昊的电影总是值得回味，看得次数越多细节就越丰富。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 465</span>
+                                <span>💬 12</span>
+                            </div>
+                        </div>
+                        <!-- 24 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">小</div>
+                                    <span class="comment-name">小确幸</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 13:30</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">评论区的剧迷都好有想法，讨论氛围很棒，学习到了很多解读角度。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 321</span>
+                                <span>💬 16</span>
+                            </div>
+                        </div>
+                        <!-- 25 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">阿</div>
+                                    <span class="comment-name">阿尔法</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 12:00</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">《鱿鱼游戏》最后的晚餐那场戏看了三遍，每个眼神都是戏。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 954</span>
+                                <span>💬 48</span>
+                            </div>
+                        </div>
+                        <!-- 26 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">耳</div>
+                                    <span class="comment-name">耳机少女</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 10:45</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">配乐太重要了，韩剧的OST几乎每一首都能精准击中情绪，特别是悬疑剧的氛围音乐。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 378</span>
+                                <span>💬 14</span>
+                            </div>
+                        </div>
+                        <!-- 27 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">理</div>
+                                    <span class="comment-name">理中客</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 09:12</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">看到大家都说杀人回忆经典，提一点反方看法，其实结局还可以处理得更高明些。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 156</span>
+                                <span>💬 30</span>
+                            </div>
+                        </div>
+                        <!-- 28 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">糖</div>
+                                    <span class="comment-name">糖醋里脊</span>
+                                </div>
+                                <span class="comment-time">2026-03-08 08:00</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">首页推荐的每部剧都想知道结局，我的收藏列表越来越长了哈哈。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 289</span>
+                                <span>💬 7</span>
+                            </div>
+                        </div>
+                        <!-- 29 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">皮</div>
+                                    <span class="comment-name">皮皮虾</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 23:48</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">信号的对讲机设定太好哭了，跨越时空的搭档友谊让人泪目。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 721</span>
+                                <span>💬 29</span>
+                            </div>
+                        </div>
+                        <!-- 30 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">路</div>
+                                    <span class="comment-name">路飞</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 22:35</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">我个人觉得韩国影视剧最厉害的地方在于敢拍，各种社会议题都能拿出来讨论。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 534</span>
+                                <span>💬 20</span>
+                            </div>
+                        </div>
+                        <!-- 31 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">月</div>
+                                    <span class="comment-name">月亮不营业</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 21:20</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">看完寄生虫后最怕半夜听到地下室传来的声音，学会的阴影！</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 468</span>
+                                <span>💬 15</span>
+                            </div>
+                        </div>
+                        <!-- 32 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">星</div>
+                                    <span class="comment-name">星光璀璨</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 20:10</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">推荐给朋友了，大家都说这个网站的内容质量很高，很赞。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 183</span>
+                                <span>💬 5</span>
+                            </div>
+                        </div>
+                        <!-- 33 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">小</div>
+                                    <span class="comment-name">小笼包</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 18:55</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">请回答1988真的每一帧都是回忆，看完有一种淡淡的幸福和忧伤。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 867</span>
+                                <span>💬 36</span>
+                            </div>
+                        </div>
+                        <!-- 34 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">薇</div>
+                                    <span class="comment-name">蔷薇</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 17:40</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">其实韩国影视的审美一直在线，从构图到色彩都是教科书级别的。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 421</span>
+                                <span>💬 11</span>
+                            </div>
+                        </div>
+                        <!-- 35 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">桃</div>
+                                    <span class="comment-name">桃花酿</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 16:25</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">《黑暗荣耀》里河道英对文东恩的感情线真的很微妙，演的太到位了。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 629</span>
+                                <span>💬 24</span>
+                            </div>
+                        </div>
+                        <!-- 36 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">米</div>
+                                    <span class="comment-name">米粒</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 15:00</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">网站设计非常用心，浏览体验不输国外流媒体平台，支持一下！</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 274</span>
+                                <span>💬 9</span>
+                            </div>
+                        </div>
+                        <!-- 37 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">叶</div>
+                                    <span class="comment-name">叶落知秋</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 13:50</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">《信号》每一集都是独立案件又环环相扣，这种结构太考验编剧功力了。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 712</span>
+                                <span>💬 28</span>
+                            </div>
+                        </div>
+                        <!-- 38 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">阿</div>
+                                    <span class="comment-name">阿呆</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 12:30</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">大家有没有觉得韩国电影的配角也非常出彩？没有一个是工具人。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 348</span>
+                                <span>💬 13</span>
+                            </div>
+                        </div>
+                        <!-- 39 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">乔</div>
+                                    <span class="comment-name">乔乔</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 11:15</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">目前体验最好的韩剧社区，既有深度又有温度，爱了爱了。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 299</span>
+                                <span>💬 8</span>
+                            </div>
+                        </div>
+                        <!-- 40 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">冬</div>
+                                    <span class="comment-name">冬日暖阳</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 10:05</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">《寄生虫》里基泽一家的"气味论"太扎心了，阶层永远难以逾越。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 823</span>
+                                <span>💬 34</span>
+                            </div>
+                        </div>
+                        <!-- 41 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">凡</div>
+                                    <span class="comment-name">平凡的自己</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 08:45</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">韩剧的节奏感很好，不会让人觉得拖沓，这也是能一直追下去的原因。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 415</span>
+                                <span>💬 16</span>
+                            </div>
+                        </div>
+                        <!-- 42 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">喵</div>
+                                    <span class="comment-name">喵星人</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 07:30</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">有没有人喜欢《黑暗荣耀》里那个大婶？虽然粗鲁但内心正义感爆棚！</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 556</span>
+                                <span>💬 23</span>
+                            </div>
+                        </div>
+                        <!-- 43 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">卡</div>
+                                    <span class="comment-name">卡西莫多</span>
+                                </div>
+                                <span class="comment-time">2026-03-07 06:20</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">之前还担心网站不靠谱，用了才知道是真的好，收藏夹爆满。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 176</span>
+                                <span>💬 4</span>
+                            </div>
+                        </div>
+                        <!-- 44 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">菜</div>
+                                    <span class="comment-name">菜菜子</span>
+                                </div>
+                                <span class="comment-time">2026-03-06 23:55</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">《请回答1988》里的珍珠妈妈真的太圈粉了，每次出场都自带光环。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 467</span>
+                                <span>💬 17</span>
+                            </div>
+                        </div>
+                        <!-- 45 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">时</div>
+                                    <span class="comment-name">时光旅行者</span>
+                                </div>
+                                <span class="comment-time">2026-03-06 22:40</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">韩国影视从一开始的模仿欧美到现在的独树一帜，真的是飞跃式的进步啊。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 381</span>
+                                <span>💬 19</span>
+                            </div>
+                        </div>
+                        <!-- 46 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">虾</div>
+                                    <span class="comment-name">虾扯蛋</span>
+                                </div>
+                                <span class="comment-time">2026-03-06 21:25</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">个人觉得《杀人回忆》最牛的是把一个悬疑故事拍出了人生百态的沧桑感。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 623</span>
+                                <span>💬 21</span>
+                            </div>
+                        </div>
+                        <!-- 47 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">文</div>
+                                    <span class="comment-name">文艺青年</span>
+                                </div>
+                                <span class="comment-time">2026-03-06 20:10</span>
+                            </div>
+                            <div class="comment-tag">🔥 热议</div>
+                            <div class="comment-body">还在为《黑暗荣耀》的河道英心碎，那种克制又深情的爱真的太好哭了。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 498</span>
+                                <span>💬 25</span>
+                            </div>
+                        </div>
+                        <!-- 48 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">大</div>
+                                    <span class="comment-name">大侦探</span>
+                                </div>
+                                <span class="comment-time">2026-03-06 18:55</span>
+                            </div>
+                            <div class="comment-tag">👍 好评</div>
+                            <div class="comment-body">资料库丰富，解析角度专业，是现阶段看到的最好的韩剧资讯站。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 245</span>
+                                <span>💬 7</span>
+                            </div>
+                        </div>
+                        <!-- 49 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">风</div>
+                                    <span class="comment-name">风之子</span>
+                                </div>
+                                <span class="comment-time">2026-03-06 17:40</span>
+                            </div>
+                            <div class="comment-tag">📢 观点</div>
+                            <div class="comment-body">韩国编剧对人物弧光的把控是有专有技巧的，非常值得学习。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 312</span>
+                                <span>💬 12</span>
+                            </div>
+                        </div>
+                        <!-- 50 -->
+                        <div class="comment-item">
+                            <div class="comment-header">
+                                <div class="comment-user">
+                                    <div class="comment-avatar">蓝</div>
+                                    <span class="comment-name">蓝天白云</span>
+                                </div>
+                                <span class="comment-time">2026-03-06 16:28</span>
+                            </div>
+                            <div class="comment-tag">💬 讨论</div>
+                            <div class="comment-body">看完资讯里推荐的《信号》解析，才发现自己之前理解的太浅了，好片值得反复品。</div>
+                            <div class="comment-actions">
+                                <span>↩ 回复</span>
+                                <span>👍 284</span>
+                                <span>💬 10</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comment-more">↓ 向下滑动查看更多留言</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="#hero">首页</a>
+            <a href="#section-advantage">核心优势</a>
+            <a href="#section-video">精选视频</a>
+            <a href="#section-news">相关资讯</a>
+            <a href="#section-faq">常见问题</a>
+            <a href="#section-comment">联系我们</a>
+        </div>
+        <div class="footer-copyright">© 2026 伦理资源站 Midnight-Korea. All Rights Reserved.</div>
+        <div class="footer-disclaimer">本网站所有影视资源内容均来自互联网公开信息整合，仅供学习交流使用，请于浏览后24小时内删除，支持正版。如有版权问题请联系我们。</div>
+    </footer>
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        // 粒子背景
+        (function() {
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let width, height;
+            function init() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                const count = Math.min(70, Math.floor(width * height / 20000));
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    r: Math.random() * 2 + 0.8,
+                    a: Math.random() * 0.5 + 0.2
+                }));
+            }
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 200, 120, ${p.a})`;
+                    ctx.shadowColor = 'rgba(255, 160, 80, 0.3)';
+                    ctx.shadowBlur = 8;
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            window.addEventListener('resize', init);
+            init();
+            draw();
+        })();
+        // FAQ 手风琴交互
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                const isActive = item.classList.contains('active');
+                // 关闭所有
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                // 打开当前（如果之前关闭）
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        // 页面加载动画
+        window.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+    <!-- ==================== 结构化数据 Schema.org ==================== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": "《杀人回忆》的凶手原型是谁？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "电影原型是韩国著名的华城连环杀人案，发生于1986至1991年间，凶手共杀害10名女性。2019年警方通过DNA比对确认凶手为服刑中的李春在。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "《寄生虫》中地下室夫妇暗示了什么？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "地下室夫妇代表被社会彻底遗忘的底层人物，隐喻贫富差距下寄生关系的多重性，批判资本主义体系中穷人对富人的依赖。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "《黑暗荣耀》文东恩为何选择围棋作为复仇工具？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "围棋讲究布局和策略，与文东恩的复仇计划高度契合，体现她冷静理性的复仇者特质，黑白棋局隐喻权力博弈。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "《请回答1988》里正焕输给阿泽的原因是什么？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "正焕的犹豫不决和反复退缩是主因，与阿泽的直球告白形成对比；红绿灯意象暗示时机的重要性。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "《信号》李材韩的结局有何深意？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "李材韩的牺牲通过时空对讲机持续影响现在的时间线，代表坚守初心的基层警察，开放式结局为第二季留下空间。"
+            }
+        }, {
+            "@type": "Question",
+            "name": "《鱿鱼游戏》中001号老头为何参与游戏？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "吴一男是游戏创始人之一，身患绝症后通过参与游戏找回生命刺激感，金钱对他已无意义，他通过游戏获得支配感。"
+            }
+        }]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "精选韩剧视频推荐",
+        "description": "伦理资源站精选高分韩剧片段与解析，涵盖《黑暗荣耀》《寄生虫》《杀人回忆》《鱿鱼游戏》《信号》《请回答1988》。",
+        "thumbnailUrl": "https://midnight-korea.app/thumb.jpg",
+        "uploadDate": "2026-03-10",
+        "publisher": {
+            "@type": "Organization",
+            "name": "伦理资源站"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "韩国悬疑剧十年发展：从《信号》到《黑暗荣耀》的进化之路",
+        "description": "梳理韩国悬疑剧十年发展脉络，看创作者如何打破套路，打造出一个个令人上瘾的悬疑世界。",
+        "datePublished": "2026-03-05",
+        "author": {
+            "@type": "Organization",
+            "name": "伦理资源站"
+        }
+    }
+    </script>
+</body>
+</html>
